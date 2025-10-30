@@ -5,37 +5,40 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.cvs.tienda.entity.Usuario;
-import com.cvs.tienda.repository.UsuarioRepository;
+import com.cvs.tienda.service.UsuarioService;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/usuarios")
+@RequestMapping("/api/usuarios")
+@CrossOrigin("*") // permite llamadas desde la app Android
 public class UsuarioController {
+
     @Autowired
-    private UsuarioRepository repo;
+    private UsuarioService service;
 
     @GetMapping
-    public List<Usuario> listar() { return repo.findAll(); }
+    public List<Usuario> listarUsuarios() {
+        return service.listarUsuarios();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
+        return service.buscarPorId(id);
+    }
 
     @PostMapping
-    public Usuario crear(@RequestBody Usuario u) { return repo.save(u); }
+    public ResponseEntity<?> crearUsuario(@RequestBody Usuario u) {
+        return service.crearUsuario(u);
+    }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Usuario> actualizar(@PathVariable Long id, @RequestBody Usuario u) {
-        return repo.findById(id)
-                .map(user -> {
-                    user.setNombre(u.getNombre());
-                    user.setEmail(u.getEmail());
-                    return ResponseEntity.ok(repo.save(user));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @RequestBody Usuario u) {
+        return service.actualizarUsuario(id, u);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        if (!repo.existsById(id)) return ResponseEntity.notFound().build();
-        repo.deleteById(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> eliminarUsuario(@PathVariable Long id) {
+        return service.eliminarUsuario(id);
     }
 }

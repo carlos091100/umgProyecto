@@ -5,38 +5,40 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.cvs.tienda.entity.Producto;
-import com.cvs.tienda.repository.ProductoRepository;
+import com.cvs.tienda.service.ProductoService;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/productos")
+@RequestMapping("/api/productos")
+@CrossOrigin("*")
 public class ProductoController {
+
     @Autowired
-    private ProductoRepository repo;
+    private ProductoService service;
 
     @GetMapping
-    public List<Producto> listar() { return repo.findAll(); }
+    public List<Producto> listarProductos() {
+        return service.listarProductos();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
+        return service.buscarPorId(id);
+    }
 
     @PostMapping
-    public Producto crear(@RequestBody Producto p) { return repo.save(p); }
+    public ResponseEntity<?> crearProducto(@RequestBody Producto p) {
+        return service.crearProducto(p);
+    }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody Producto p) {
-        return repo.findById(id)
-                .map(prod -> {
-                    prod.setNombre(p.getNombre());
-                    prod.setPrecio(p.getPrecio());
-                    prod.setStock(p.getStock());
-                    return ResponseEntity.ok(repo.save(prod));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<?> actualizarProducto(@PathVariable Long id, @RequestBody Producto p) {
+        return service.actualizarProducto(id, p);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        if (!repo.existsById(id)) return ResponseEntity.notFound().build();
-        repo.deleteById(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> eliminarProducto(@PathVariable Long id) {
+        return service.eliminarProducto(id);
     }
 }

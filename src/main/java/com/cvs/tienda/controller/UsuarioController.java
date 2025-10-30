@@ -1,17 +1,15 @@
 package com.cvs.tienda.controller;
 
+import com.cvs.tienda.entity.Usuario;
+import com.cvs.tienda.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.cvs.tienda.entity.Usuario;
-import com.cvs.tienda.service.UsuarioService;
-
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/usuarios")
-@CrossOrigin("*") // permite llamadas desde la app Android
+@RequestMapping("/api/usuarios") // 👈 prefijo /api para coincidir con Android
+@CrossOrigin(origins = "*") // 🔥 permite peticiones desde Android
 public class UsuarioController {
 
     @Autowired

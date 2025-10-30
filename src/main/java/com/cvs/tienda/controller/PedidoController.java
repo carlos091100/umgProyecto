@@ -1,17 +1,15 @@
 package com.cvs.tienda.controller;
 
+import com.cvs.tienda.entity.Pedido;
+import com.cvs.tienda.service.PedidoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.cvs.tienda.entity.Pedido;
-import com.cvs.tienda.service.PedidoService;
-
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/pedidos")
-@CrossOrigin("*")
+@RequestMapping("/api/pedidos") // 👈 igual prefijo que Android
+@CrossOrigin(origins = "*")
 public class PedidoController {
 
     @Autowired
